@@ -1,0 +1,164 @@
+@import './base.css';
+
+.terminal {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+  padding: 20px;
+}
+
+.terminal-header,
+.section-header,
+.terminal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.terminal-header h1 {
+  font-size: 22px;
+}
+
+.terminal-header p,
+.terminal-footer,
+.field > span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.connection-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-open {
+  color: var(--success);
+}
+
+.status-opening,
+.status-closing {
+  color: #d6b477;
+}
+
+.connection-panel,
+.send-panel {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.port-field,
+.message-field {
+  flex: 1;
+}
+
+.baud-field {
+  width: 110px;
+}
+
+.ending-field {
+  width: 140px;
+}
+
+.field input,
+.field select,
+.button {
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+}
+
+.field input,
+.field select {
+  width: 100%;
+}
+
+.button {
+  white-space: nowrap;
+}
+
+.button-primary {
+  background: var(--primary);
+}
+
+.button-danger {
+  background: var(--danger);
+}
+
+.button:hover:not(:disabled) {
+  filter: brightness(1.15);
+}
+
+.receive-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 8px;
+  min-height: 100px;
+}
+
+.terminal-output {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  padding: 12px;
+  resize: none;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: #17191e;
+  color: #b6cbbd;
+  font-family: 'SF Mono', Consolas, monospace;
+  font-size: 13px;
+}
+
+.terminal-output::placeholder {
+  color: var(--muted);
+}
+
+.error-panel {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--danger);
+  border-radius: 4px;
+  background: #38282b;
+  color: #efaaaa;
+  overflow-wrap: anywhere;
+}
+
+.error-panel button {
+  border: none;
+  background: transparent;
+  font-size: 18px;
+}
+
+.terminal-footer {
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.scan-status {
+  margin-top: -10px;
+  color: var(--muted);
+  font-size: 12px;
+}

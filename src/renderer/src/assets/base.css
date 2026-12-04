@@ -1,0 +1,56 @@
+:root {
+  color-scheme: dark;
+  font:
+    14px/1.5 system-ui,
+    sans-serif;
+
+  --background: #202329;
+  --surface: #2b3038;
+  --border: #414751;
+  --text: #dce0e6;
+  --muted: #9ca3af;
+  --primary: #3d628c;
+  --danger: #774343;
+  --success: #86c99b;
+
+  color: var(--text);
+  background: var(--background);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+h1,
+p {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+:focus-visible {
+  outline: 2px solid #729ac7;
+  outline-offset: 2px;
+}

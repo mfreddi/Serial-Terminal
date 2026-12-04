@@ -1,0 +1,59 @@
+
+name: Build desktop application
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ${{ matrix.platform }}
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2022
+            platform: windows
+            artifact: dist/*-setup.exe
+
+          - os: ubuntu-24.04
+            platform: linux
+            artifact: dist/*.AppImage
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Build Windows application
+        if: matrix.platform == 'windows'
+        shell: cmd
+        run: build-win.bat
+
+      - name: Build Linux application
+        if: matrix.platform == 'linux'
+        shell: bash
+        run: bash build-linux.sh
+
+      - name: Upload application
+        uses: actions/upload-artifact@v6
+        with:
+          name: serial-terminal-${{ matrix.platform }}-x64
+          path: ${{ matrix.artifact }}
+          if-no-files-found: error
+          retention-days: 30
